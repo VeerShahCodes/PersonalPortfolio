@@ -14,11 +14,12 @@
 
 /** Filter chips are built from the categories your projects actually use. */
 export const categories = {
-  cad: { label: 'CAD', color: '#ff6a2b' },
-  '3d': { label: '3D / Blender', color: '#b07cff' },
-  code: { label: 'Code', color: '#5b9bff' },
-  hardware: { label: 'Hardware', color: '#2fc28b' },
-  robotics: { label: 'Robotics', color: '#f5b83d' },
+  // Mid-tone earthy colours that read on both the forest and off-white backgrounds
+  cad: { label: 'CAD', color: '#b8913f' }, // brass
+  '3d': { label: '3D / Blender', color: '#b56a45' }, // copper
+  code: { label: 'Code', color: '#5f9a6e' }, // sage
+  hardware: { label: 'Hardware', color: '#9a7f5a' }, // tan
+  robotics: { label: 'Robotics', color: '#4d8c86' }, // patina teal
 } as const;
 
 export type CategoryKey = keyof typeof categories;

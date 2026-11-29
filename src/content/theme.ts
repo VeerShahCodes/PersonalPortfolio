@@ -1,9 +1,11 @@
 /* ============================================================================
  *  THEME — change the whole look of the site from this one file.
  *
- *  Palette name: "Machined"
- *  Graphite + warm paper neutrals, a signal-orange accent (the colour of a
- *  CNC "cycle start" button), and a blueprint-blue secondary.
+ *  Palette name: "Workshop"
+ *  Forest green, warm off-white, and brass/tan, like an old drafting table:
+ *  green felt, cream paper, brass instruments.
+ *    Dark mode:  deep forest background, brass highlights, sage secondary.
+ *    Light mode: warm off-white paper, forest-green highlights, brass secondary.
  *
  *  Every value here becomes a CSS variable (e.g. `accent` → `--accent`), so
  *  any change shows up everywhere instantly in dev mode.
@@ -40,29 +42,29 @@ export const theme = {
   showThemeToggle: true,
 
   dark: {
-    bg: '#0c0d10',
-    surface: '#14161b',
-    surface2: '#1b1e25',
-    border: 'rgba(255, 255, 255, 0.08)',
-    text: '#eceef2',
-    muted: '#8b929e',
-    accent: '#ff6a2b',
-    accentInk: '#140a05',
-    accent2: '#5b9bff',
-    grid: 'rgba(255, 255, 255, 0.035)',
+    bg: '#0e1712', // deep forest
+    surface: '#15221a',
+    surface2: '#1c2c22',
+    border: 'rgba(240, 232, 214, 0.09)',
+    text: '#f1ebdd', // warm off-white
+    muted: '#a1a693', // sage grey
+    accent: '#cfa962', // brass
+    accentInk: '#1a1408',
+    accent2: '#86b892', // sage green
+    grid: 'rgba(240, 232, 214, 0.04)',
   } satisfies Palette,
 
   light: {
-    bg: '#f4f2ed',
-    surface: '#fbfaf7',
-    surface2: '#ffffff',
-    border: 'rgba(20, 22, 27, 0.10)',
-    text: '#15171c',
-    muted: '#626874',
-    accent: '#e8521a',
-    accentInk: '#ffffff',
-    accent2: '#2f6fe4',
-    grid: 'rgba(20, 22, 27, 0.05)',
+    bg: '#f3eee2', // warm off-white
+    surface: '#f9f6ee',
+    surface2: '#fffdf7',
+    border: 'rgba(28, 48, 36, 0.12)',
+    text: '#17271e', // near-black forest
+    muted: '#5e6a5f',
+    accent: '#2e5a41', // forest green
+    accentInk: '#f6f1e4',
+    accent2: '#a7802f', // brass
+    grid: 'rgba(28, 48, 36, 0.06)',
   } satisfies Palette,
 
   /**
