@@ -15,16 +15,16 @@ declare module 'react' {
   }
 }
 
-function ModelViewer({ src, poster }: { src: string; poster?: string }) {
+export function ModelViewer({ src, poster, className = 'modal-media model' }: { src: string; poster?: string; className?: string }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    // Only download the 3D viewer when a project actually has a model.
+    // Only download the 3D viewer when a model is actually shown.
     import('@google/model-viewer').then(() => setReady(true));
   }, []);
-  if (!ready) return <div className="modal-media skeleton" />;
+  if (!ready) return <div className={`${className} skeleton`} />;
   return (
     <model-viewer
-      class="modal-media model"
+      class={className}
       src={asset(src)}
       poster={poster ? asset(poster) : undefined}
       camera-controls=""

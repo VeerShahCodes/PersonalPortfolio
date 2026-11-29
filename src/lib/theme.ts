@@ -47,6 +47,9 @@ export function installTheme() {
   document.head.appendChild(link);
 
   document.documentElement.dataset.theme = initialMode();
+  // Drop the pre-paint background from index.html so the page background
+  // comes from <body> (otherwise it covers the background grid).
+  document.documentElement.style.background = '';
 }
 
 function initialMode(): Mode {

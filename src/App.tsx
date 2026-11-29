@@ -1,6 +1,8 @@
 import { AnimatePresence } from 'motion/react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { About } from './components/About';
+import { EdgeRails } from './components/Decorations';
+import { theme } from './content/theme';
 import { Contact } from './components/Contact';
 import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
@@ -56,6 +58,7 @@ export default function App() {
     <>
       <div className="bg-grid" aria-hidden />
       <div className="bg-noise" aria-hidden />
+      {theme.decorations && <EdgeRails />}
       <Nav />
       <main>
         <Hero />

@@ -1,6 +1,8 @@
 import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import type { SectionConfig } from '../content/sections';
+import { theme } from '../content/theme';
+import { SectionDecor } from './Decorations';
 import { Reveal } from './Reveal';
 
 interface Props {
@@ -19,6 +21,7 @@ export function Section({ config, index, children, aside }: Props) {
   const num = String(index + 1).padStart(2, '0');
   return (
     <section id={config.id} className="section">
+      {theme.decorations && <SectionDecor index={index} />}
       <div className="container">
         <header className="section-head">
           <div className="dim-line" aria-hidden>

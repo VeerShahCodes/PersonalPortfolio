@@ -7,6 +7,7 @@ import { theme } from '../content/theme';
 import { scrollToId } from '../lib/scroll';
 import { asset } from '../lib/util';
 import { Icon } from './Icon';
+import { ModelViewer } from './ProjectModal';
 
 const HeroGears = lazy(() => import('./HeroGears'));
 
@@ -56,6 +57,55 @@ function Coords({ target }: { target: React.RefObject<HTMLDivElement | null> }) 
     <span className="mono">
       X {f(xy.x)} &nbsp;Y {f(xy.y)}
     </span>
+  );
+}
+
+const box = theme.heroBox;
+
+/**
+ * Placeholder for the hero box: an isometric wireframe that sketches itself
+ * like a CAD part being drawn, with a "coming soon" message.
+ */
+function ComingSoonPanel() {
+  const { title, text, tag } = box.comingSoon;
+  // Isometric box: top face, then the three visible vertical edges, then bottom edges.
+  const lines = [
+    'M100 30 L160 64 L100 98 L40 64 Z',
+    'M40 64 L40 132',
+    'M100 98 L100 166',
+    'M160 64 L160 132',
+    'M40 132 L100 166 L160 132',
+  ];
+  return (
+    <div className="coming-soon">
+      <svg className="cs-sketch" viewBox="0 0 200 200" aria-hidden>
+        <g className="cs-construction">
+          <circle cx="100" cy="98" r="86" />
+          <line x1="100" y1="4" x2="100" y2="192" />
+          <line x1="10" y1="98" x2="190" y2="98" />
+        </g>
+        {lines.map((d, i) => (
+          <path key={i} d={d} className="cs-edge" pathLength={1} style={{ animationDelay: `${i * 0.35}s` }} />
+        ))}
+        {/* A dimension whose value is still "?" — the design isn't done yet. */}
+        <g className="cs-dim">
+          <line x1="178" y1="64" x2="178" y2="132" />
+          <line x1="170" y1="64" x2="186" y2="64" />
+          <line x1="170" y1="132" x2="186" y2="132" />
+          <text x="186" y="102">?</text>
+        </g>
+        <circle cx="100" cy="98" r="3" className="cs-origin" />
+      </svg>
+      <div className="cs-copy">
+        <h3>{title}</h3>
+        <p>{text}</p>
+        {tag && (
+          <span className="chip mono cs-tag">
+            <span className="status-dot cs-dot" /> {tag}
+          </span>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -179,7 +229,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {theme.hero3D && (
+        {box.mode !== 'none' && (
           <motion.div
             ref={viewportRef}
             className="hero-viewport"
@@ -193,15 +243,19 @@ export function Hero() {
             <span className="corner bl" />
             <span className="corner br" />
             <div className="viewport-label mono">
-              <span>{theme.heroLabels.topLeft}</span>
-              <span className="muted">{theme.heroLabels.topRight}</span>
+              <span>{box.labels.topLeft}</span>
+              <span className="muted">{box.labels.topRight}</span>
             </div>
-            <Suspense fallback={null}>
-              <HeroGears />
-            </Suspense>
+            {box.mode === 'gears' && (
+              <Suspense fallback={null}>
+                <HeroGears />
+              </Suspense>
+            )}
+            {box.mode === 'model' && box.model && <ModelViewer src={box.model} className="hero-model" />}
+            {box.mode === 'comingSoon' && <ComingSoonPanel />}
             <div className="viewport-foot mono muted">
-              {theme.heroLabels.showCoords ? <Coords target={viewportRef} /> : <span />}
-              <span>{theme.heroLabels.bottomRight}</span>
+              {box.labels.showCoords ? <Coords target={viewportRef} /> : <span />}
+              <span>{box.labels.bottomRight}</span>
             </div>
           </motion.div>
         )}

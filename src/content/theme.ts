@@ -81,18 +81,35 @@ export const theme = {
   /** Show the faint engineering-paper grid behind the page */
   showGrid: true,
 
-  /** 3D object in the hero. Set to false to hide it. */
-  hero3D: true,
+  /**
+   * The big box on the right side of the hero.
+   *   mode: 'comingSoon' — a "coming soon" panel (current)
+   *         'model'      — YOUR 3D model, spinnable. Put a .glb in /public
+   *                        and set `model` below, e.g. 'models/swerve.glb'
+   *         'gears'      — decorative spinning gears drawn in code
+   *         'none'       — hide the box entirely
+   */
+  heroBox: {
+    mode: 'comingSoon' as 'comingSoon' | 'model' | 'gears' | 'none',
+    model: '',
+    comingSoon: {
+      title: 'Featured model coming soon',
+      text: "A 3D model of one of my own designs will live here. You'll be able to spin it around.",
+      tag: 'in design',
+    },
+    /** Small text in the box's corners. Set any to '' to leave it empty. */
+    labels: {
+      topLeft: '',
+      topRight: '',
+      bottomRight: '',
+      /** Live X/Y cursor readout in the bottom-left corner */
+      showCoords: true,
+    },
+  },
 
   /**
-   * Small text in the corners of the 3D box. Set any to '' to leave it empty.
-   * Example: topLeft: 'swerve_module_v3.f3d' once you have your own model.
+   * Decorative line drawings of machine parts in the page margins, plus
+   * ruler rails on the screen edges (wide screens). Set false to turn off.
    */
-  heroLabels: {
-    topLeft: '',
-    topRight: 'drag to orbit',
-    bottomRight: '20T : 12T',
-    /** Live X/Y cursor readout in the bottom-left corner */
-    showCoords: true,
-  },
+  decorations: true,
 };
