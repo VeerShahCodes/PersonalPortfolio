@@ -1445,12 +1445,17 @@ img {
   z-index: -1;
   pointer-events: none;
 }
-/* Sit in the page margin when there's room, otherwise tuck partly off-screen. */
+/* Sit in the page margin when there's room, otherwise tuck partly off-screen.
+   Uses 100% (the section's width, which excludes the scrollbar) rather than
+   100vw so the left and right drawings land exactly symmetrically. */
+.decor {
+  --decor-gap: max(var(--decor-tuck), calc((100% - 1180px) / 2 - var(--decor-size) - 10px));
+}
 .decor-right {
-  right: max(var(--decor-tuck), calc((100vw - 1180px) / 2 - var(--decor-size) - 10px));
+  right: var(--decor-gap);
 }
 .decor-left {
-  left: max(var(--decor-tuck), calc((100vw - 1180px) / 2 - var(--decor-size) - 10px));
+  left: var(--decor-gap);
 }
 .decor-part {
   width: var(--decor-size);
@@ -1545,8 +1550,6 @@ img {
   opacity: 0.8;
   white-space: nowrap;
   padding: 6px 0;
-  background: var(--bg);
-  transition: background-color 0.4s ease;
 }
 .rail-right .rail-text:first-child {
   transform: none;
