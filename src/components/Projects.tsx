@@ -108,9 +108,9 @@ function NextUpCard({ wide }: { wide: boolean }) {
           </g>
         </svg>
       </div>
-      <h3>{nextUpText.title}</h3>
-      <p>{nextUpText.text}</p>
-      <span className="mono muted next-up-tag">status: on the workbench</span>
+      <h3>{wide ? nextUpText.title : nextUpText.moreTitle}</h3>
+      <p>{wide ? nextUpText.text : nextUpText.moreText}</p>
+      <span className="mono muted next-up-tag">{nextUpText.tag}</span>
     </motion.article>
   );
 }

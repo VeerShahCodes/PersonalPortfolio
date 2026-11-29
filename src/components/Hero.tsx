@@ -193,15 +193,15 @@ export function Hero() {
             <span className="corner bl" />
             <span className="corner br" />
             <div className="viewport-label mono">
-              <span>gearbox_v1.step</span>
-              <span className="muted">drag to orbit</span>
+              <span>{theme.heroLabels.topLeft}</span>
+              <span className="muted">{theme.heroLabels.topRight}</span>
             </div>
             <Suspense fallback={null}>
               <HeroGears />
             </Suspense>
             <div className="viewport-foot mono muted">
-              <Coords target={viewportRef} />
-              <span>20T : 12T</span>
+              {theme.heroLabels.showCoords ? <Coords target={viewportRef} /> : <span />}
+              <span>{theme.heroLabels.bottomRight}</span>
             </div>
           </motion.div>
         )}

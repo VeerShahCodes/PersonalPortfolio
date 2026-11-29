@@ -83,4 +83,16 @@ export const theme = {
 
   /** 3D object in the hero. Set to false to hide it. */
   hero3D: true,
+
+  /**
+   * Small text in the corners of the 3D box. Set any to '' to leave it empty.
+   * Example: topLeft: 'swerve_module_v3.f3d' once you have your own model.
+   */
+  heroLabels: {
+    topLeft: '',
+    topRight: 'drag to orbit',
+    bottomRight: '20T : 12T',
+    /** Live X/Y cursor readout in the bottom-left corner */
+    showCoords: true,
+  },
 };

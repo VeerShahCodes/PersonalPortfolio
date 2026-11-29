@@ -57,49 +57,18 @@ export interface Project {
 /** Show a dashed "Next build" card at the end of the grid */
 export const showNextUpCard = true;
 export const nextUpText = {
-  title: 'Next build loading…',
-  text: 'Something new is on the workbench. Check back soon.',
+  /** Shown while you have no projects yet */
+  title: 'Projects coming soon',
+  text: "I'm documenting my CAD, code, and prototyping work. Check back soon to see what I've been building.",
+  /** Shown as the last card once you have projects */
+  moreTitle: 'More coming soon',
+  moreText: "There's always something new on the workbench.",
+  /** Small label at the bottom of the card */
+  tag: 'coming soon',
 };
 
 export const projects: Project[] = [
   // Your projects go here ↓
-
-  // ── Examples ── these are hidden (`draft: true`). Edit one and delete the
-  // `draft` line to publish it, or delete them once you have your own.
-  {
-    slug: 'example-gearbox',
-    title: 'Two-Stage Gearbox',
-    summary: 'A compact 3D-printed reduction gearbox designed in Fusion 360 for a small drivetrain.',
-    category: 'cad',
-    date: '2026-10',
-    tools: ['Fusion 360', '3D printing', 'PLA'],
-    description: [
-      'Replace this with what the project is and why you built it.',
-      'Then talk about the process: design decisions, what broke, and what you would change next time.',
-    ],
-    featured: true,
-    draft: true,
-  },
-  {
-    slug: 'example-scouting-app',
-    title: 'Scouting App',
-    summary: 'A web app for collecting and comparing match data at FRC competitions.',
-    category: 'code',
-    date: '2026-03',
-    tools: ['TypeScript', 'SQL'],
-    links: [{ label: 'GitHub', href: 'https://github.com/VeerShahCodes' }],
-    draft: true,
-  },
-  {
-    slug: 'example-render',
-    title: 'Product Render Study',
-    summary: 'Practicing lighting and materials in Blender with a simple product shot.',
-    category: '3d',
-    date: '2026-08',
-    tools: ['Blender'],
-    inProgress: true,
-    draft: true,
-  },
 ];
 
 /* ----------------------------------------------------------------------------

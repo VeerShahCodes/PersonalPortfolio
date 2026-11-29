@@ -24,7 +24,7 @@ export const profile = {
   location: 'Southern California',
 
   /** Shows a pulsing green dot in the hero. Set to '' to hide. */
-  status: 'Currently learning Blender',
+  status: '',
 
   /** About-section paragraphs. Each string is one paragraph. */
   about: [
