@@ -637,6 +637,16 @@ img {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
   70%, 100% { box-shadow: 0 0 0 8px transparent; }
 }
+/* On narrow screens let the box grow to fit the message instead of a fixed shape */
+@media (max-width: 960px) {
+  .hero-viewport:has(.coming-soon) {
+    aspect-ratio: auto;
+  }
+  .hero-viewport .coming-soon {
+    position: relative;
+    padding: 64px 24px 60px;
+  }
+}
 .hero-model {
   position: absolute;
   inset: 0;
@@ -1405,26 +1415,49 @@ img {
   isolation: isolate;
   overflow-x: clip;
 }
+/* Size, how far a part may tuck off-screen, and line strength. Smaller
+   screens get smaller, fainter parts so they never fight the text. */
+:root {
+  --decor-size: 280px;
+  --decor-tuck: -150px;
+  --decor-stroke: 0.32;
+  --decor-top: 220px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --decor-size: 220px;
+    --decor-tuck: -125px;
+    --decor-stroke: 0.26;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --decor-size: 170px;
+    --decor-tuck: -95px;
+    --decor-stroke: 0.2;
+    --decor-top: 120px;
+  }
+}
 .decor {
   position: absolute;
-  top: 220px;
-  width: 280px;
+  top: var(--decor-top);
+  width: var(--decor-size);
   z-index: -1;
   pointer-events: none;
 }
-/* Sit mostly in the page margin, tucked partly off-screen. */
+/* Sit in the page margin when there's room, otherwise tuck partly off-screen. */
 .decor-right {
-  right: max(-150px, calc((100vw - 1180px) / 2 - 290px));
+  right: max(var(--decor-tuck), calc((100vw - 1180px) / 2 - var(--decor-size) - 10px));
 }
 .decor-left {
-  left: max(-150px, calc((100vw - 1180px) / 2 - 290px));
+  left: max(var(--decor-tuck), calc((100vw - 1180px) / 2 - var(--decor-size) - 10px));
 }
 .decor-part {
-  width: 280px;
-  height: 280px;
+  width: var(--decor-size);
+  height: var(--decor-size);
   fill: none;
   stroke: var(--muted);
-  stroke-opacity: 0.32;
+  stroke-opacity: var(--decor-stroke);
   stroke-width: 1.1;
   overflow: visible;
 }
@@ -1479,7 +1512,7 @@ img {
   bottom: 28px;
   width: 28px;
   z-index: 5;
-  display: none;
+  display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
@@ -1530,14 +1563,33 @@ img {
   background: linear-gradient(var(--accent), var(--accent2));
   transform-origin: top;
 }
-@media (min-width: 1320px) {
-  .rail {
-    display: flex;
+/* Medium windows: widen the side gutters so the full rails fit beside content. */
+@media (min-width: 761px) and (max-width: 1319px) {
+  .container {
+    width: min(1180px, 100% - 112px);
   }
 }
-@media (max-width: 900px) {
-  .decor {
+/* Phones: slim rails tucked into the 16px gutters — ticks and progress only. */
+@media (max-width: 760px) {
+  .rail {
+    top: 84px;
+    bottom: 16px;
+    width: 10px;
+    gap: 0;
+  }
+  .rail-left {
+    left: 3px;
+  }
+  .rail-right {
+    right: 4px;
+  }
+  .rail-text {
     display: none;
+  }
+  .ruler {
+    width: 8px;
+    margin-left: 0;
+    background-size: 8px 48px, 4px 12px;
   }
 }
 
