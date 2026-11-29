@@ -1,6 +1,8 @@
 node_modules
 dist
 *.tsbuildinfo
+# Raw project drops (notes, original photos) — only processed versions get published
+project-inbox/
 *.local
 .DS_Store
 .claude/settings.local.json

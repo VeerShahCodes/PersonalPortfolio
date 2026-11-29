@@ -70,6 +70,28 @@ export const nextUpText = {
 
 export const projects: Project[] = [
   // Your projects go here ↓
+  {
+    slug: 'betterbyte',
+    title: 'BetterByte',
+    summary:
+      'A mobile app that makes home cooking social and rewarding, with weekly challenges, a friends feed, and recipes for any dietary need. Built by a team of three for the Congressional App Challenge.',
+    category: 'code',
+    date: '2026-10',
+    tools: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
+    cover: 'https://img.youtube.com/vi/yuF_vg85-bQ/maxresdefault.jpg',
+    description: [
+      'BetterByte helps people learn to cook at home, even with dietary restrictions, and makes it fun enough to keep doing. Busy schedules push a lot of people toward fast food. Most cooking apps are built for people who already love to cook, so BetterByte rewards the act of cooking itself instead of picture-perfect results.',
+      'Users join weekly themed cooking challenges, build streaks, and climb leaderboards against cooks at their own skill level. They can add friends, share dishes they’ve actually made, and browse recipes filtered by cuisine and dietary needs like gluten-free, kosher, or vegan. AI features recommend recipes and summarize reviews.',
+      'Our team of three built it for the Congressional App Challenge over September and October 2026. We used React Native and Expo so one codebase runs on phones and desktop, with a Supabase backend for accounts, posts, and the social features.',
+      'The biggest thing I took away was what it means to build a full-stack app for real users instead of a tool for myself. Every decision had to start with the user experience.',
+    ],
+    video: 'https://www.youtube.com/watch?v=yuF_vg85-bQ',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/arenn22/BetterByte' },
+      { label: 'Watch on YouTube', href: 'https://www.youtube.com/watch?v=yuF_vg85-bQ' },
+    ],
+    featured: true,
+  },
 ];
 
 /* ----------------------------------------------------------------------------
