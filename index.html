@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Veer Shah — Engineering Portfolio</title>
+    <meta name="description" content="CAD, code, and prototypes by Veer." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      // Avoid a white flash before the theme loads (the real colours come
+      // from src/content/theme.ts).
+      try {
+        if (localStorage.getItem('theme-mode') === 'light') document.documentElement.style.background = '#f4f2ed';
+        else document.documentElement.style.background = '#0c0d10';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
