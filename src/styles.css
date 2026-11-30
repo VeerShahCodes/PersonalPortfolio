@@ -1078,6 +1078,8 @@ img {
   height: 100%;
 }
 .modal-media.model {
+  /* model-viewer defaults to a fixed 150px height; let aspect-ratio size it */
+  height: auto;
   --poster-color: transparent;
   background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--cat) 14%, transparent), var(--surface2));
 }

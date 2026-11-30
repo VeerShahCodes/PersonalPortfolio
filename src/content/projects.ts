@@ -90,7 +90,27 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/arenn22/BetterByte' },
       { label: 'Watch on YouTube', href: 'https://www.youtube.com/watch?v=yuF_vg85-bQ' },
     ],
-    featured: true,
+  },
+  {
+    slug: 'frc-2026-climber',
+    title: 'FRC 2026 Robot Climber',
+    summary:
+      "The climber arms on FRC Team 589's 2026 competition robot, designed in Autodesk Inventor during my first season on the CAD team. They consistently scored us points in matches.",
+    category: 'cad',
+    date: '2026-02',
+    tools: ['Autodesk Inventor', 'Mechanism design', 'FRC'],
+    cover: 'projects/frc-2026-climber/match.jpg',
+    model: 'projects/frc-2026-climber/climber.glb',
+    description: [
+      "For REBUILT, the 2026 FIRST Robotics Competition game, I joined Team 589's CAD team in my first season and helped design our competition robot. I was in charge of the climber arms, the mechanism that lets the robot climb the tower for points, and designed them myself. Once they were finished, I moved on to help with other parts of the robot.",
+      'We designed everything in Autodesk Inventor using local files instead of a cloud-based CAD platform, which made it hard for several people to work on one robot at once. I learned a lot about CAD, and just as much about coordinating with the rest of the team to keep our parts and assemblies in sync despite that.',
+      'The climbers held up in competition and consistently won us points in matches.',
+    ],
+    gallery: [
+      { src: 'projects/frc-2026-climber/match.jpg', caption: 'Our robot at the tower during a match' },
+      { src: 'projects/frc-2026-climber/robot-cad.jpg', caption: 'Full robot assembly in Inventor' },
+      { src: 'projects/frc-2026-climber/climber-closeup.jpg', caption: 'Close-up of the climber arms' },
+    ],
   },
 ];
 
