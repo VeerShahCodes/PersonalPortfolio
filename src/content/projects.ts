@@ -112,6 +112,31 @@ export const projects: Project[] = [
       { src: 'projects/frc-2026-climber/climber-closeup.jpg', caption: 'Close-up of the climber arms' },
     ],
   },
+  {
+    slug: 'cadsync',
+    title: 'CADSync',
+    summary:
+      "A Windows app that keeps Team 589's Inventor files in sync with Google Drive. It knows who changed what, flags conflicts instead of overwriting work, and uploads a full robot about 5 times faster than the tool we used before.",
+    category: 'code',
+    date: '2026-12',
+    tools: ['C#', '.NET', 'Windows Forms', 'Google Drive API', 'xUnit'],
+    cover: 'projects/cadsync/main.png',
+    description: [
+      'Our team designs in Autodesk Inventor with local files, and we shared them through a Google Drive folder using FreeFileSync. That tool can only compare two folders. It cannot tell whether you or a teammate changed a file, so it was easy to overwrite someone else’s work without noticing. After living with that during the 2026 season, I built a replacement made for how a CAD team actually works.',
+      'CADSync remembers both folders from the last sync, so it knows which side changed each file. Your edits go up to Drive and teammates’ edits come down. If the same file changed on both sides, it never picks a winner on its own: it marks the file and asks you to choose. Every sync is logged with who sent it and a short note, and nothing is ever really lost. Replaced files stay in Drive’s version history and in a local backup folder, so the History tab can bring back an older copy.',
+      'It signs in to Google Drive directly, so teammates don’t need Drive for Desktop. A Team tab adds leaders, admins, and members, with rules for who can delete files or restore old versions. It ships as a single .exe with nothing to install, along with a download page and a built-in help manual.',
+      'I wrote it in C# on .NET with Windows Forms. The sync engine is kept separate from the interface and tested with xUnit, and every test runs against both a real folder and a fake in-memory Google Drive. In my benchmarks against FreeFileSync, CADSync uploaded our whole robot folder about 5 times faster.',
+    ],
+    gallery: [
+      { src: 'projects/cadsync/main.png', caption: 'Compare shows what changed on each side and what will happen to it' },
+      { src: 'projects/cadsync/syncing.png', caption: 'Live progress while a sync runs' },
+      { src: 'projects/cadsync/team.png', caption: 'The Team tab, with roles and Drive access for each person' },
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/VeerShahCodes/CADSync' },
+      { label: 'Download page', href: 'https://cadsync-website.vercel.app' },
+    ],
+  },
 ];
 
 /* ----------------------------------------------------------------------------
