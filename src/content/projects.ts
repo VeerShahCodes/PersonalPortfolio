@@ -116,7 +116,7 @@ export const projects: Project[] = [
     slug: 'cadsync',
     title: 'CADSync',
     summary:
-      "A Windows app that keeps Team 589's Inventor files in sync with Google Drive. It knows who changed what, flags conflicts instead of overwriting work, and uploads a full robot about 5 times faster than the tool we used before.",
+      "A Windows app that keeps Team 589's Inventor files in sync with Google Drive. It knows who changed what, flags conflicts instead of overwriting work, shows when a teammate is syncing, and uploads a full robot about 5 times faster than the tool we used before.",
     category: 'code',
     date: '2026-12',
     tools: ['C#', '.NET', 'Windows Forms', 'Google Drive API', 'xUnit'],
@@ -125,11 +125,15 @@ export const projects: Project[] = [
       'Our team designs in Autodesk Inventor with local files, and we shared them through a Google Drive folder using FreeFileSync. That tool can only compare two folders. It cannot tell whether you or a teammate changed a file, so it was easy to overwrite someone else’s work without noticing. After living with that during the 2026 season, I built a replacement made for how a CAD team actually works.',
       'CADSync remembers both folders from the last sync, so it knows which side changed each file. Your edits go up to Drive and teammates’ edits come down. If the same file changed on both sides, it never picks a winner on its own: it marks the file and asks you to choose. Every sync is logged with who sent it and a short note, and nothing is ever really lost. Replaced files stay in Drive’s version history and in a local backup folder, so the History tab can bring back an older copy.',
       'It signs in to Google Drive directly, so teammates don’t need Drive for Desktop. A Team tab adds leaders, admins, and members, with rules for who can delete files or restore old versions. It ships as a single .exe with nothing to install, along with a download page and a built-in help manual.',
-      'I wrote it in C# on .NET with Windows Forms. The sync engine is kept separate from the interface and tested with xUnit, and every test runs against both a real folder and a fake in-memory Google Drive. In my benchmarks against FreeFileSync, CADSync uploaded our whole robot folder about 5 times faster.',
+      'The hardest part was making it safe for a whole team at once. Only one person can sync at a time, and everyone else sees who is syncing and how far along they are. Google Drive has no locks, and its file lists can lag by a moment, so in early tests two PCs that pressed Sync together sometimes both got through. I fixed that by ordering syncs with Google’s own timestamps and checking again before starting. In the latest test, two PCs started together 20 times and exactly one went ahead every time.',
+      'It also handles bad Wi-Fi. If the connection drops in the middle of a sync, CADSync pauses, waits, and makes sure nobody else has started before it carries on. I tested this by cutting the connection during real uploads: every file arrived intact, with no duplicates.',
+      'I wrote it in C# on .NET with Windows Forms. The sync engine is kept separate from the interface and covered by 97 xUnit tests, which use real folders, a fake in-memory Google Drive, and a small local server that speaks Drive’s API so connections can really break. I also ran it end to end on a real shared drive. In my benchmarks against FreeFileSync, CADSync uploaded our whole robot folder about 5 times faster.',
     ],
     gallery: [
       { src: 'projects/cadsync/main.png', caption: 'Compare shows what changed on each side and what will happen to it' },
+      { src: 'projects/cadsync/teammate.png', caption: 'Everyone can see when a teammate is syncing, so two people never sync at once' },
       { src: 'projects/cadsync/syncing.png', caption: 'Live progress while a sync runs' },
+      { src: 'projects/cadsync/offline.png', caption: 'If the internet drops, the sync pauses and carries on by itself' },
       { src: 'projects/cadsync/team.png', caption: 'The Team tab, with roles and Drive access for each person' },
     ],
     links: [
